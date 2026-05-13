@@ -1,0 +1,28 @@
+@use '../abstracts/variables' as *;
+
+@keyframes blurEntrance {
+    0% {
+        filter: blur(12px);
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        filter: blur(0px);
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+.animate-trigger {
+    animation-name: blurEntrance;
+    animation-duration: $anim-speed;
+    animation-timing-function: $anim-entrance;
+    animation-fill-mode: forwards;
+    opacity: 0;
+}
+.bouncy-marker {
+    transition: transform 0.4s $anim-bouncy;
+}
+button:active {
+    transform: scale(0.92);
+    transition: transform 0.1s ease;
+}

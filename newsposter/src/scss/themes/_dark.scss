@@ -1,0 +1,16 @@
+@use "../abstracts/variables" as *;
+[data-theme="dark"] {
+    --np-bg: #{$np-bg-dark};
+    --np-paper: #{$np-paper-dark};
+    --np-ink: #{$np-ink-dark};
+    --np-border: #{$np-border-dark};
+    --np-accent: #{$np-accent-dark};
+    --np-rule: #{$np-rule-dark};
+    --np-shadow: #{$np-shadow-dark};
+    --np-hover-pastel: #{$np-hover-dark};
+}
+
+body[data-theme="dark"] {
+    background-color: var(--np-bg);
+    color: var(--np-ink);
+}

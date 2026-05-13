@@ -1,0 +1,27 @@
+$np-bg-light: #FFFFFF;
+$np-paper-light: #FFFFFF;
+$np-ink-light: #1B262C;
+$np-border-light: #1B262C;
+$np-accent-light: #0F4C75;
+$np-rule-light: rgba(27, 38, 44, 0.15);
+$np-shadow-light: 0 15px 45px rgba(27, 38, 44, 0.08);
+$np-hover-light: #F0F5F9;
+
+$np-bg-dark: #212A31;
+$np-paper-dark: #2E3944;
+$np-ink-dark: #F0F5F9;
+$np-border-dark: #748DA6;
+$np-accent-dark: #929AAB;
+$np-rule-dark: rgba(240, 245, 249, 0.1);
+$np-shadow-dark: 0 20px 50px rgba(0, 0, 0, 0.4);
+$np-hover-dark: #3E4A56;
+
+$font-heading: 'Newsreader', serif;
+$font-body: 'Manrope', sans-serif;
+
+$grid-gap: 30px;
+$window-padding: 25px;
+
+$anim-speed: 0.75s;
+$anim-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+$anim-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);

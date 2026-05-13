@@ -1,0 +1,32 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
+
+body {
+    font-family: $font-body;
+    -webkit-font-smoothing: antialiased;
+    font-size: 16px;
+}
+h1, h2, h3, h4, h5, h6 {
+    font-family: $font-heading;
+    line-height: 1.1;
+    font-weight: 800;
+}
+h1 {
+    font-size: rem(48);
+    text-transform: uppercase;
+}
+h2 {
+    font-size: rem(32);
+    margin-bottom: rem(15);
+}
+p {
+    font-size: rem(18);
+    margin-bottom: rem(10);
+}
+.dateline {
+    font-family: $font-body;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    font-size: rem(12);
+}

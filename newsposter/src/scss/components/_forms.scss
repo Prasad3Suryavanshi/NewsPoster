@@ -1,0 +1,39 @@
+@use '../abstracts/variables' as *;
+
+.np-input {
+    width: 100%;
+    padding: 12px 0;
+    border-bottom: 2px solid var(--np-border);
+    background: transparent;
+    color: var(--np-ink);
+    margin-bottom: 20px;
+    font-family: $font-body;
+}
+.np-input:focus {
+    outline: none;
+    border-bottom-color: var(--np-accent);
+}
+input[type="checkbox"],
+input[type="radio"] {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--np-border);
+    cursor: pointer;
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+}
+input[type="checkbox"]:checked::after,
+input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 10px;
+    height: 10px;
+    background: var(--np-accent);
+    transform: scale(0);
+    animation: markerSnap 0.4s $anim-bouncy forwards;
+}
+@keyframes markerSnap { to { transform: scale(1); } }

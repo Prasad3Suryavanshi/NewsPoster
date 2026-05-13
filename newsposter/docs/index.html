@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newsposter :: Framework Showcase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Newsreader:opsz,wght@6..72,400;6..72,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../dist/css/newsposter.min.css">
+    <style>
+        .ticker-clock {
+            display: flex;
+            justify-content: center;
+            gap: 2px;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            height: 20px;
+            overflow: hidden;
+            margin: 15px 0;
+            color: var(--np-accent);
+        }
+        .ticker-col {
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .ticker-digit {
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <div class="np-container">
+        <header class="masthead animate-trigger" style="animation-delay: 0.1s;">
+            <div class="ear ear-left">EDITION 1.0.4</div>
+            <h1>NEWSPOSTER</h1>
+            <div class="ear ear-right">MAY 12, 2026</div>
+            
+            <div class="ticker-clock">
+                <div class="ticker-col" id="h1"><div class="ticker-digit">0</div><div class="ticker-digit">1</div><div class="ticker-digit">2</div></div>
+                <div class="ticker-col" id="h2"><div class="ticker-digit">0</div><div class="ticker-digit">1</div><div class="ticker-digit">2</div><div class="ticker-digit">3</div><div class="ticker-digit">4</div><div class="ticker-digit">5</div><div class="ticker-digit">6</div><div class="ticker-digit">7</div><div class="ticker-digit">8</div><div class="ticker-digit">9</div></div>
+                <div class="ticker-digit">:</div>
+                <div class="ticker-col" id="m1"><div class="ticker-digit">0</div><div class="ticker-digit">1</div><div class="ticker-digit">2</div><div class="ticker-digit">3</div><div class="ticker-digit">4</div><div class="ticker-digit">5</div></div>
+                <div class="ticker-col" id="m2"><div class="ticker-digit">0</div><div class="ticker-digit">1</div><div class="ticker-digit">2</div><div class="ticker-digit">3</div><div class="ticker-digit">4</div><div class="ticker-digit">5</div><div class="ticker-digit">6</div><div class="ticker-digit">7</div><div class="ticker-digit">8</div><div class="ticker-digit">9</div></div>
+                <div class="ticker-digit">:</div>
+                <div class="ticker-col" id="s1"><div class="ticker-digit">0</div><div class="ticker-digit">1</div><div class="ticker-digit">2</div><div class="ticker-digit">3</div><div class="ticker-digit">4</div><div class="ticker-digit">5</div></div>
+                <div class="ticker-col" id="s2"><div class="ticker-digit">0</div><div class="ticker-digit">1</div><div class="ticker-digit">2</div><div class="ticker-digit">3</div><div class="ticker-digit">4</div><div class="ticker-digit">5</div><div class="ticker-digit">6</div><div class="ticker-digit">7</div><div class="ticker-digit">8</div><div class="ticker-digit">9</div></div>
+            </div>
+
+            <div class="dateline">
+                <span>LOCAL NEWS</span>
+                <span class="theme-toggle" style="cursor:pointer; text-decoration: underline;">TOGGLE INTERFACE</span>
+                <span>PRICE: FREE</span>
+            </div>
+        </header>
+
+        <main class="bento-grid">
+            <div class="window span-8 animate-trigger" style="animation-delay: 0.2s;">
+                <h2>Lead Editorial</h2>
+                <p>The Newsposter framework prioritizes structured density and modularity. This bento-style layout allows for clean encapsulation of varied content types while maintaining a professional, scholarly aesthetic.</p>
+                <div class="pt-20">
+                    <button class="window p-10" style="border-width: 1px;">Standard Button</button>
+                    <button class="window p-10 ml-10" style="border-width: 1px; color: var(--np-accent);">Accent Button</button>
+                </div>
+            </div>
+
+            <div class="window span-4 animate-trigger" style="animation-delay: 0.3s;">
+                <h2>Metadata</h2>
+                <ul class="cert-list">
+                    <li>Built with Sass</li>
+                    <li>Vanilla JavaScript</li>
+                    <li>Bento Grid Engine</li>
+                </ul>
+            </div>
+
+            <div class="window span-4 animate-trigger" style="animation-delay: 0.4s;">
+                <h2>Typography</h2>
+                <p style="font-family: 'Newsreader'; font-style: italic;">Newsreader Serif</p>
+                <p style="font-family: 'Manrope';">Manrope Sans-Serif</p>
+            </div>
+
+            <div class="window span-8 animate-trigger" style="animation-delay: 0.5s;">
+                <h2>Interaction Patterns</h2>
+                <form>
+                    <div class="u-flex">
+                        <input type="text" class="np-input mr-20" placeholder="Sample Input">
+                        <label class="pt-15"><input type="checkbox"> <span class="ml-5">Checkbox Logic</span></label>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay">
+        <div class="modal-content">
+            <h2>Component Focus</h2>
+            <p>This modal demonstrates the blur entrance animation and the atmospheric depth of the framework.</p>
+            <button class="mt-20 u-full-width p-10 window" onclick="document.querySelector('.modal-overlay').style.display='none'">DISMISS</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initTheme } from '../src/js/_theme-engine.js';
+        import { initModals } from '../src/js/_modal-engine.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initModals();
+            
+            function updateClock() {
+                const now = new Date();
+                const timeStr = now.getHours().toString().padStart(2, '0') + 
+                               now.getMinutes().toString().padStart(2, '0') + 
+                               now.getSeconds().toString().padStart(2, '0');
+                
+                const ids = ['h1', 'h2', 'm1', 'm2', 's1', 's2'];
+                ids.forEach((id, index) => {
+                    const col = document.getElementById(id);
+                    const digit = parseInt(timeStr[index]);
+                    col.style.transform = `translateY(-${digit * 20}px)`;
+                });
+            }
+
+            setInterval(updateClock, 1000);
+            updateClock();
+        });
+    </script>
+</body>
+</html>

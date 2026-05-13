@@ -1,0 +1,24 @@
+{
+  "name": "newsposter",
+  "version": "1.0.4",
+  "description": "Academic-themed bento-grid CSS framework with tactile motion.",
+  "main": "dist/js/newsposter.min.js",
+  "style": "dist/css/newsposter.min.css",
+  "license": "MIT",
+  "author": "Prasad Suryavanshi",
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:css": "sass src/scss/main.scss dist/css/newsposter.min.css --style compressed",
+    "build:js": "terser src/js/index.js -o dist/js/newsposter.min.js",
+    "build": "npm run build:css && npm run build:js"
+  },
+  "devDependencies": {
+    "sass": "^1.77.0",
+    "terser": "^5.31.0"
+  },
+  "keywords": ["css", "framework", "bento", "academic", "newsposter"]
+}
